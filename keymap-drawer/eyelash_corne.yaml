@@ -7,7 +7,7 @@ layers:
   - E
   - R
   - T
-  - AC ZOOM IN
+  - $$mdi:volume-high$$
   - Y
   - U
   - I
@@ -36,7 +36,7 @@ layers:
   - V
   - B
   - MUTE
-  - AC ZOOM OUT
+  - $$mdi:volume-low$$
   - N
   - M
   - {t: ',', s: <}
