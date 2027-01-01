@@ -13,6 +13,10 @@ manifest:
       remote: cormoran
       revision: v0.3-branch+dya
       import: app/west.yml
+    - name: zmk-pro-rgb
+      url: https://github.com/jagonmo/zmk-pro-rgb
+      # Extra RGB effects. Pinned to the reviewed version.
+      revision: 880578ad46add5a63dcb013bd4333738a4ee6149
     - name: zmk-behavior-runtime-sensor-rotate
       remote: cormoran
       revision: main
