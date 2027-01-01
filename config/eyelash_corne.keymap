@@ -1,5 +1,5 @@
-#define ZMK_POINTING_DEFAULT_MOVE_VAL 1200  // 600
-#define ZMK_POINTING_DEFAULT_SCRL_VAL 25   // 10
+#define ZMK_POINTING_DEFAULT_MOVE_VAL 2400  // 600
+#define ZMK_POINTING_DEFAULT_SCRL_VAL 100  // 10
 
 #include <input/processors.dtsi>
 #include <zephyr/dt-bindings/input/input-event-codes.h>
@@ -14,15 +14,29 @@
 
 &soft_off { hold-time-ms = <2000>; };
 
+// Full pointer speed straight away, no build-up
+&mmv { time-to-max-speed-ms = <0>; };
+
 // Mouse speeds: multiply, divide
 &mmv_input_listener {
     speed_1 {
         layers = <6>;
-        input-processors = <&zip_xy_scaler 1 2>;
+        input-processors = <&zip_xy_scaler 1 4>;
     };
     speed_2 {
         layers = <7>;
-        input-processors = <&zip_xy_scaler 2 1>;
+        input-processors = <&zip_xy_scaler 1 2>;
+    };
+};
+
+&msc_input_listener {
+    speed_1 {
+        layers = <6>;
+        input-processors = <&zip_scroll_scaler 1 4>;
+    };
+    speed_2 {
+        layers = <7>;
+        input-processors = <&zip_scroll_scaler 1 2>;
     };
 };
 
