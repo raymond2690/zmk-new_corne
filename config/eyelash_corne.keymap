@@ -25,16 +25,6 @@
 #define RGBP_SPD 10  // slower
 
 / {
-    /delete-node/ EXT_POWER;
-
-    // Lets the module cut power to the lights when they are off
-    rgb_pro_pwr: rgb_pro_pwr {
-        compatible = "regulator-fixed";
-        regulator-name = "rgb_pro_pwr";
-        enable-gpios = <&gpio0 13 GPIO_ACTIVE_HIGH>;
-        regulator-boot-on;
-    };
-
     behaviors {
         // The node name must be 8 characters or fewer to reach both halves
         rgb_pro: rgbpro {
